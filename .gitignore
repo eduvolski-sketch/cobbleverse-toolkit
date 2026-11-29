@@ -1,0 +1,38 @@
+# Build outputs and downloaded dependencies
+/dist/
+/build/
+/deps/
+/runtime/
+*.exe
+*.dll
+*.pyd
+*.zip
+*.nupkg
+*.pyc
+__pycache__/
+# Private game and browser data
+saves/
+BrowserData/
+reader-private/
+*.sqlite3
+*.sqlite3-*
+*.db
+snapshot-*.json
+monitor-config.json
+desktop-settings.json
+*.log
+.env
+.env.*
+# Local artwork is never part of this repository
+assets/pokemon/normal/*
+assets/pokemon/shiny/*
+!assets/pokemon/normal/.gitkeep
+!assets/pokemon/shiny/.gitkeep
+# Private development evidence
+/audit-private/
+/test-results/
+
+/tests/*.png
+/tests/*results.json
+/tests/images-desktop-*.json
+/tests/images-browser-*.json

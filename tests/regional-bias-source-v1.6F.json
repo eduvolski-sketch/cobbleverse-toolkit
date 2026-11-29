@@ -1,0 +1,188 @@
+{
+  "version": "1.8.4+1.21.1",
+  "source": "Cobblemon-fabric-1.8.4+1.21.1.jar",
+  "sha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "forms": [
+    {
+      "species": "cubone",
+      "path": "data/cobblemon/species/generation1/cubone.json",
+      "name": "Alola-Bias",
+      "aspects": [
+        "region-bias-alola"
+      ],
+      "types": [
+        "ground"
+      ]
+    },
+    {
+      "species": "exeggcute",
+      "path": "data/cobblemon/species/generation1/exeggcute.json",
+      "name": "Alola-Bias",
+      "aspects": [
+        "region-bias-alola"
+      ],
+      "types": [
+        "grass",
+        "psychic"
+      ]
+    },
+    {
+      "species": "koffing",
+      "path": "data/cobblemon/species/generation1/koffing.json",
+      "name": "Galar-Bias",
+      "aspects": [
+        "region-bias-galar"
+      ],
+      "types": [
+        "poison"
+      ]
+    },
+    {
+      "species": "pikachu",
+      "path": "data/cobblemon/species/generation1/pikachu.json",
+      "name": "Alola-Bias",
+      "aspects": [
+        "region-bias-alola"
+      ],
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "species": "cyndaquil",
+      "path": "data/cobblemon/species/generation2/cyndaquil.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "species": "pichu",
+      "path": "data/cobblemon/species/generation2/pichu.json",
+      "name": "Alola-Bias",
+      "aspects": [
+        "region-bias-alola"
+      ],
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "species": "quilava",
+      "path": "data/cobblemon/species/generation2/quilava.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "species": "mimejr",
+      "path": "data/cobblemon/species/generation4/mimejr.json",
+      "name": "Galar-Bias",
+      "aspects": [
+        "region-bias-galar"
+      ],
+      "types": [
+        "psychic",
+        "fairy"
+      ]
+    },
+    {
+      "species": "dewott",
+      "path": "data/cobblemon/species/generation5/dewott.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "species": "oshawott",
+      "path": "data/cobblemon/species/generation5/oshawott.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "species": "petilil",
+      "path": "data/cobblemon/species/generation5/petilil.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "grass"
+      ]
+    },
+    {
+      "species": "rufflet",
+      "path": "data/cobblemon/species/generation5/rufflet.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "normal",
+        "flying"
+      ]
+    },
+    {
+      "species": "bergmite",
+      "path": "data/cobblemon/species/generation6/bergmite.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "species": "goomy",
+      "path": "data/cobblemon/species/generation6/goomy.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "dragon"
+      ]
+    },
+    {
+      "species": "dartrix",
+      "path": "data/cobblemon/species/generation7/dartrix.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "grass",
+        "flying"
+      ]
+    },
+    {
+      "species": "rowlet",
+      "path": "data/cobblemon/species/generation7/rowlet.json",
+      "name": "Hisui-Bias",
+      "aspects": [
+        "region-bias-hisui"
+      ],
+      "types": [
+        "grass",
+        "flying"
+      ]
+    }
+  ]
+}

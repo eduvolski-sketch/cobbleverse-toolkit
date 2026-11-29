@@ -1,0 +1,20 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),data=require('../js/pokedex-data.js'),{resolver,normalize}=require('../js/pokemon-images.js'),audit=require('./regional-bias-source-v1.6F.json');const r=resolver(data.species);
+const entry=(stem,shiny=false,id=stem)=>({stem,file:stem+'.png',id,shiny});
+for(const row of audit.forms)test(row.species+' confirmed bias: aliases, priority, base approximation and types',()=>{
+ const species=data.species.find(s=>s.id===row.species),f=species.forms.find(f=>f.name===row.name);assert.deepEqual(f.aspects,row.aspects);assert.deepEqual([f.primaryType,f.secondaryType].filter(Boolean),row.types);
+ const form=normalize(row.name),base=entry(species.name),specific=entry(species.name+' '+row.name);
+ assert.equal(r.regionalBias(row.species,form),true);assert.equal(r.formId(row.species,row.aspects[0]),form);assert.deepEqual(r.types('cobblemon:'+row.species,form),row.types);
+ assert.equal(r.identify(specific.stem,false),[row.species,form,'normal'].join('|'));
+ const approximate=r.lookup(r.index([base]),row.species,form,false);assert.equal(approximate.id,base.id);assert.equal(approximate.approximate,true);assert.equal(base.approximate,undefined);
+ assert.equal(r.lookup(r.index([base,specific]),row.species,form,false).id,specific.id);
+ assert.equal(r.lookup(r.index([base]),row.species,form,true),null);
+ const shiny=entry(species.name,true,'shiny');assert.equal(r.lookup(r.index([base,shiny]),row.species,form,true).id,'shiny');
+});
+test('Goomy actual internal ID with numbered base filename',()=>{const c=r.index([entry('0704 Goomy')]);assert.equal(r.lookup(c,'cobblemon:goomy','hisuibias',false).id,'0704 Goomy');assert.deepEqual(r.types('goomy','hisuibias'),['dragon']);});
+test('genuine regional forms never use base',()=>{for(const [id,form]of [['ponyta','galar'],['raichu','alola'],['growlithe','hisui']])assert.equal(r.lookup(r.index([entry(id)]),id,form,false),null);});
+test('Mega and Gigantamax never use base',()=>{for(const [id,form]of [['charizard','megax'],['charizard','megay'],['venusaur','gmax']])assert.equal(r.lookup(r.index([entry(id)]),id,form,false),null);});
+test('unknown bias rejected in queries and filenames',()=>{assert.equal(r.lookup(r.index([entry('goomy')]),'goomy','galarbias',false),null);assert.equal(r.identify('Goomy Galar-Bias',false),null);assert.equal(r.identify('Bulbasaur Hisui-Bias',false),null);});
+test('ambiguous specific image does not silently select base',()=>{const c=r.index([entry('goomy'),entry('Goomy Hisui-Bias'),entry('0704 Goomy hisuibias')]);assert.equal(r.lookup(c,'goomy','hisuibias',false),null);assert.equal(c.issues.length,2);});
+test('ambiguous base retains fallback',()=>{assert.equal(r.lookup(r.index([entry('goomy'),entry('0704 Goomy')]),'goomy','hisuibias',false),null);});
+test('specific normal does not displace shiny approximation',()=>{const c=r.index([entry('goomy',true,'shinybase'),entry('Goomy Hisui-Bias')]);assert.equal(r.lookup(c,'goomy','hisuibias',true).id,'shinybase');});
+test('unknown types stay unknown and base types unchanged',()=>{assert.deepEqual(r.types('goomy','unknownbias'),[]);assert.deepEqual(r.types('goomy','normal'),['dragon']);assert.deepEqual(r.types('goomy',null),[]);});

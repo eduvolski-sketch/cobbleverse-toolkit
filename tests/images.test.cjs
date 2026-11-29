@@ -1,0 +1,10 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const {resolver}=require('../js/pokemon-images.js');const data=require('../js/pokedex-data.js');const r=resolver(data.species);const e=(stem,shiny=false,id=stem)=>({stem,shiny,id,file:(shiny?'shiny/':'normal/')+stem+'.png'});
+test('case and namespace normalize species',()=>{const c=r.index([e('PIKACHU')]);assert.equal(r.lookup(c,'cobblemon:pikachu','normal',false).id,'PIKACHU');});
+test('number padded and friendly name',()=>{assert.equal(r.identify('0025',false),'pikachu||normal');assert.equal(r.identify('Mr. Mime',false),'mrmime||normal');assert.equal(r.identify('Nidoran-F',false),'nidoranf||normal');});
+test('shiny never borrows normal image',()=>{const c=r.index([e('pikachu')]);assert.equal(r.lookup(c,'pikachu','normal',true),null);assert.equal(r.lookup(c,'pikachu','normal',null),null);});
+test('normal and shiny remain separate',()=>{const c=r.index([e('pikachu',false,'a'),e('pikachu',true,'b')]);assert.equal(r.lookup(c,'pikachu','',true).id,'b');assert.equal(c.shiny,1);assert.equal(c.normal,1);});
+test('regional name and aspect use exact form',()=>{const c=r.index([e('raichu--alola')]);assert.ok(r.lookup(c,'raichu','alolan',false));assert.equal(r.lookup(c,'raichu','normal',false),null);});
+test('alternative form and missing form do not borrow base',()=>{assert.equal(r.identify('charizard--mega_x',false),'charizard|megax|normal');const c=r.index([e('charizard')]);assert.equal(r.lookup(c,'charizard','mega-x',false),null);assert.equal(r.lookup(c,'charizard',null,false),null);});
+test('duplicate aliases become ambiguous',()=>{const c=r.index([e('pikachu'),e('25')]);assert.equal(c.normal,0);assert.equal(c.issues.length,2);assert.equal(r.lookup(c,'pikachu','',false),null);});
+test('unknown names and forms are diagnosed',()=>{const c=r.index([e('not-a-pokemon'),e('pikachu--unknown')]);assert.equal(c.issues.length,2);});
+test('ambiguous friendly name is not guessed',()=>{const x=resolver([{id:'one',number:1,name:'Same',forms:[]},{id:'two',number:2,name:'Same',forms:[]}]);assert.equal(x.identify('same',false),null);});

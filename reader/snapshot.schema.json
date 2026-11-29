@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cobbleverse:readonly:snapshot:1.0",
+  "title": "Cobbleverse read-only snapshot 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "producer",
+    "observed_at",
+    "finished_at",
+    "world",
+    "consistency",
+    "sources",
+    "players"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cobbleverse.readonly.snapshot/1.0"
+    },
+    "producer": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "adapter"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "world": {
+      "type": "object",
+      "required": [
+        "id",
+        "identity_method",
+        "name",
+        "minecraft_version",
+        "cobblemon_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "name": {
+          "$ref": "#/$defs/field"
+        },
+        "minecraft_version": {
+          "$ref": "#/$defs/field"
+        },
+        "cobblemon_version": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "required": [
+        "state"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "scope",
+          "format",
+          "status"
+        ]
+      }
+    },
+    "players": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/player"
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": [
+        "status",
+        "value",
+        "reason",
+        "sources"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "value": {},
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "metric": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/field"
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "partial",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "uuid",
+        "nickname",
+        "party",
+        "pc",
+        "pokedex",
+        "administrative",
+        "indicators",
+        "currently_owned_species"
+      ],
+      "properties": {
+        "nickname": {
+          "$ref": "#/$defs/field"
+        },
+        "party": {
+          "$ref": "#/$defs/field"
+        },
+        "pc": {
+          "$ref": "#/$defs/field"
+        },
+        "pokedex": {
+          "$ref": "#/$defs/field"
+        },
+        "currently_owned_species": {
+          "$ref": "#/$defs/field"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "administrative": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "indicators": {
+          "type": "object",
+          "required": [
+            "captured_species_count",
+            "current_max_level",
+            "active_party_mean_level"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "captured_species_count": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/metric"
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "available"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "value": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "current_max_level": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/metric"
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "available"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "value": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "active_party_mean_level": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/metric"
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "available"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
